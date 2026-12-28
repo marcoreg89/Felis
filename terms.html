@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Termini di Servizio — Felis</title>
-  <link rel="icon" href="favicon.ico" sizes="32x32" />
-  <link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" href="img/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/png" href="img/favicon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <style>
     /* Google Sans ospitato insieme alle pagine (licenza OFL, vedi fonts/OFL.txt): nessuna richiesta ai server di Google */
     @font-face {
@@ -168,6 +168,24 @@
       float: right;
       font-size: 13px;
       font-weight: 500;
+    }
+
+    /* Le iconcine dell'app dietro ai riquadri, ferme mentre si scorre */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: url("img/gatti-light.svg") center top / 640px 900px repeat;
+      pointer-events: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body::before { background-image: url("img/gatti-dark.svg"); }
+    }
+
+    @media print {
+      body::before { display: none; }
     }
   </style>
 </head>
